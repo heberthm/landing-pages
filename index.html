@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Dra. Verónica Ramírez | Diplomado en Medicinas Alternativas Integrales</title>
+  <!-- Fuentes y estilos base -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcf5;
+      color: #1e2a2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #c17b4c;
+      color: white;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .btn i {
+      font-size: 1.1rem;
+    }
+    .btn:hover {
+      background: #a56036;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(193, 123, 76, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #c17b4c;
+      color: #c17b4c;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #c17b4c;
+      color: white;
+    }
+    .btn-wa {
+      background: #25D366;
+    }
+    .btn-wa:hover {
+      background: #1da851;
+    }
+
+    /* header */
+    .hero {
+      background: linear-gradient(135deg, #f3efe3 0%, #e8e0d0 100%);
+      padding: 48px 0 64px 0;
+      border-bottom: 1px solid #e2d9cb;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+    .hero-badge {
+      background: #c17b4c20;
+      color: #a1582e;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2c3e2f;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #3a4a3f;
+      margin-bottom: 28px;
+    }
+    .video-card {
+      flex: 1;
+      background: #fff9ef;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      border: 1px solid #f0e5d4;
+    }
+    .video-placeholder {
+      background: #1e2a2f;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 500;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .video-placeholder i {
+      font-size: 4rem;
+      color: #c17b4c;
+      margin-bottom: 12px;
+    }
+    .video-caption {
+      padding: 16px 20px;
+      background: white;
+      font-size: 0.9rem;
+      color: #5f6c64;
+    }
+
+    /* secciones */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid #ede5d8;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #2c3e2f;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+      color: #5a6b5e;
+      font-size: 1.1rem;
+    }
+
+    /* grid pilares */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .pillar-card {
+      background: white;
+      padding: 28px 24px;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #efe3d4;
+      transition: all 0.2s;
+    }
+    .pillar-icon {
+      font-size: 2.2rem;
+      color: #c17b4c;
+      margin-bottom: 16px;
+    }
+    .pillar-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .pillar-card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .pillar-card li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .pillar-card li i {
+      color: #c17b4c;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      min-width: 18px;
+    }
+
+    /* tabla niveles */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+    }
+    .pricing-table th, .pricing-table td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid #f0e5da;
+    }
+    .pricing-table th {
+      background: #f7f2e8;
+      font-weight: 700;
+      color: #2c3e2f;
+    }
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .price-highlight {
+      font-weight: 800;
+      color: #c17b4c;
+    }
+
+    /* oferta lanzamiento */
+    .offer-box {
+      background: linear-gradient(120deg, #fff4e6, #fffbf4);
+      border-radius: 48px;
+      padding: 40px 32px;
+      border: 2px solid #e9cfb2;
+      text-align: center;
+    }
+    .price-big {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: #c17b4c;
+    }
+    .old-price {
+      text-decoration: line-through;
+      font-size: 1.4rem;
+      color: #8f9b8b;
+    }
+
+    /* bonos grid */
+    .bonus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin: 40px 0 20px;
+    }
+    .bonus-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 22px;
+      flex: 1;
+      min-width: 240px;
+      border: 1px solid #eedfcb;
+      transition: transform 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .bonus-card.selected {
+      border: 2px solid #c17b4c;
+      background: #fffaf2;
+      box-shadow: 0 12px 20px rgba(193,123,76,0.15);
+    }
+    .bonus-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .radio-bonus {
+      margin-top: 20px;
+      font-weight: 500;
+    }
+    .bonus-tag {
+      background: #c17b4c;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    /* form */
+    .form-section {
+      background: #f2ede2;
+      border-radius: 48px;
+      padding: 48px 32px;
+    }
+    .form-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+    .form-fields {
+      flex: 1;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #ddd0be;
+      background: white;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6c7a6e;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .offer-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-leaf"></i> 16 años de experiencia</span>
+      <h1>🌿 DOMINA LAS TERAPIAS DEL FUTURO<br>Diplomado Integral en Medicinas Alternativas</h1>
+      <p>Magnetoterapia · Terapia Neural · Medicina Cuántica · Enfoque Holístico<br>Formación práctica con clases en vivo y acceso vitalicio.</p>
+      <a href="#reservar" class="btn"><i class="fab fa-whatsapp"></i> Quiero mi cupo con descuento</a>
+      <a href="#contenido" class="btn-outline btn" style="margin-left: 12px;"><i class="fas fa-play-circle"></i> Ver plan de estudios</a>
+    </div>
+    <div class="video-card" id="videoCard">
+      <div class="video-placeholder" id="videoTrigger">
+        <div style="text-align: center;">
+          <i class="fas fa-play-circle"></i>
+          <p style="margin-top: 8px;">🎥 Ver carta de presentación<br><span style="font-size:0.8rem;">Dra. Verónica Ramírez</span></p>
+        </div>
+      </div>
+      <div class="video-caption">
+        <i class="fas fa-video"></i> Mira el mensaje exclusivo: conoce la metodología y los beneficios.
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- sección contenidos (pilares) -->
+  <section id="contenido">
+    <div class="container">
+      <h2 class="section-title">📖 4 PILARES DE SANACIÓN INTEGRAL</h2>
+      <p class="section-sub">Aprende de forma teórico-práctica con clases en video, sesiones en vivo y mentorías personalizadas.</p>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fas fa-magnet"></i></div>
+          <h3>🧲 Terapia con Imanes</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Fundamentos del biomagnetismo y campos magnéticos</li>
+            <li><i class="fas fa-check-circle"></i> Par Biomagnético: neutralización de patógenos</li>
+            <li><i class="fas fa-check-circle"></i> Aplicaciones clínicas: artritis, artrosis, inflamación</li>
+            <li><i class="fas fa-check-circle"></i> Protocolos con campos electromagnéticos pulsados</li>
+          </ul>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fas fa-brain"></i></div>
+          <h3>⚡ Terapia Neural</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Neuroanatomía y reflejo inflamatorio</li>
+            <li><i class="fas fa-check-circle"></i> Uso de procaína / lidocaína para repolarización celular</li>
+            <li><i class="fas fa-check-circle"></i> Tratamiento de dolor crónico y campos interferentes</li>
+            <li><i class="fas fa-check-circle"></i> Historia clínica biográfica y cicatrices</li>
+          </ul>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fas fa-atom"></i></div>
+          <h3>🌌 Medicina Cuántica</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Física cuántica aplicada a la salud</li>
+            <li><i class="fas fa-check-circle"></i> Campo bioelectromagnético (Aura) y frecuencias</li>
+            <li><i class="fas fa-check-circle"></i> Equipos de medición cuántica y biorresonancia</li>
+            <li><i class="fas fa-check-circle"></i> Impacto de emociones y traumas en el cuerpo</li>
+          </ul>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+          <h3>🌱 Enfoque Holístico</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Salud desde el terreno: alimentación, sueño, emociones</li>
+            <li><i class="fas fa-check-circle"></i> Bioseguridad y ética del terapeuta</li>
+            <li><i class="fas fa-check-circle"></i> Integración de técnicas milenarias</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- niveles y precios -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">🎓 NIVELES DE CERTIFICACIÓN</h2>
+      <p class="section-sub">Elige tu ruta de aprendizaje. Desde iniciación hasta experto en medicina cuántica.</p>
+      <div class="table-wrapper">
+        <table class="pricing-table">
+          <thead>
+            <tr><th>Nivel</th><th>Contenido</th><th>Inversión (COP)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Básico</strong><br>Iniciación y Biomagnetismo</td><td>Fundamentos, anatomía básica, protocolo de Par Biomagnético para dolencias comunes.</td><td class="price-highlight">$450.000 - $650.000</td></tr>
+            <tr><td><strong>2. Medio</strong><br>Terapia Neural y Clínica</td><td>Campos interferentes, punciones superficiales, uso de procaína. Prácticas supervisadas.</td><td class="price-highlight">$850.000 - $1.200.000</td></tr>
+            <tr><td><strong>3. Avanzado</strong><br>Medicina Cuántica y Bioenergética</td><td>Software de biorresonancia, diagnóstico cuántico, energía sutil y equipos de frecuencia.</td><td class="price-highlight">$1.500.000 - $2.500.000</td></tr>
+            <tr style="background:#fef7ef;"><td><strong>🎓 DIPLOMADO COMPLETO</strong><br>(3 niveles + certificación)</td><td>Formación integral, acceso a todos los módulos, mentoría y kit de herramientas.</td><td class="price-highlight"><strong>$2.200.000 - $3.500.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- oferta lanzamiento + bonos -->
+  <section>
+    <div class="container offer-box">
+      <span style="background:#c17b4c; color:white; padding:6px 18px; border-radius:60px; font-weight:700;">🔥 SOLO PRIMEROS 10 INSCRITOS 🔥</span>
+      <h2 style="margin: 20px 0 8px;">🌟 LANZAMIENTO EXCLUSIVO: DIPLOMADO COMPLETO</h2>
+      <p>Incluye Niveles Básico, Medio y Avanzado + Certificación Avalada + Kit de imanes de neodimio + Acceso vitalicio + Mentoría cuántica personalizada</p>
+      <div style="margin: 24px 0;">
+        <span class="old-price">$3.200.000 COP</span>
+        <span class="price-big"> $2.240.000 COP</span>
+        <p style="font-size:1rem;">✨ Ahorras $960.000 COP (30% OFF)</p>
+      </div>
+      <div style="background:#e9dbc9; border-radius:60px; padding:8px 20px; display:inline-block; font-weight:500;"><i class="fas fa-gem"></i> Incluye: Certificado físico/digital · 4 imanes alta potencia · Acceso vitalicio · Mentoría cuántica 1:1</div>
+    </div>
+  </section>
+
+  <!-- Selección de BONO (con JS interactivo) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">🎁 ELIGE TU BONO EXCLUSIVO (SOLO 48H O HASTA AGOTAR CUPOS)</h2>
+      <p class="section-sub">Al inscribirte al diplomado con oferta de lanzamiento, selecciona uno de estos bonos para potenciar tu formación.</p>
+      <div class="bonus-grid" id="bonusContainer">
+        <div class="bonus-card" data-bono="academic">
+          <span class="bonus-tag">🎓 BONO ACADEMIC PLUS</span>
+          <h4>Seminario: Dolor Crónico</h4>
+          <p><i class="fas fa-graduation-cap"></i> "Tratamiento de Dolores Crónicos con Terapia Neural" valorado en <strong>$250.000 COP</strong> <strong>GRATIS</strong>.</p>
+          <div class="radio-bonus"><i class="far fa-circle"></i> Seleccionar este bono</div>
+        </div>
+        <div class="bonus-card" data-bono="colegas">
+          <span class="bonus-tag">👥 PROMO 'COLEGA SALUDABLE'</span>
+          <h4>15% descuento adicional</h4>
+          <p>Inscríbete con un amigo o colega: <strong>ambos reciben 15% extra</strong> sobre precio lanzamiento.<br> <strong>💰 $1.904.000 COP c/u</strong></p>
+          <div class="radio-bonus"><i class="far fa-circle"></i> Seleccionar este bono</div>
+        </div>
+        <div class="bonus-card" data-bono="kit">
+          <span class="bonus-tag">💉 BONO 'TERAPEUTA LISTO'</span>
+          <h4>Kit de Insumos Profesionales</h4>
+          <p>10 ampollas de Procaína · Set jeringas insulina · Manual impreso de rastreo biomagnético. <strong>Primeros 5 cupos</strong>.</p>
+          <div class="radio-bonus"><i class="far fa-circle"></i> Seleccionar este bono</div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:12px;"><i class="fas fa-info-circle"></i> *Solo aplica si tomas el Diplomado Completo con el 30% de descuento. Los bonos son acumulables únicamente en la reserva.</p>
+    </div>
+  </section>
+
+  <!-- formulario de reserva + whatsapp -->
+  <section id="reservar">
+    <div class="container form-section">
+      <div class="form-grid">
+        <div style="flex:1">
+          <h2 style="font-size: 1.9rem; margin-bottom: 12px;">📢 ¡RESERVA TU CUPO AHORA!</h2>
+          <p>Completa tus datos y elige tu bono favorito. Enviaremos la info de pago y separaremos tu lugar en la promoción de lanzamiento.</p>
+          <ul style="margin-top: 20px; list-style: none;">
+            <li><i class="fas fa-check-circle" style="color:#c17b4c;"></i> Financiamiento en 2 cuotas sin interés</li>
+            <li><i class="fas fa-check-circle" style="color:#c17b4c;"></i> Certificación avalada física + digital</li>
+            <li><i class="fas fa-check-circle" style="color:#c17b4c;"></i> Kit de inicio (imanes) + mentoría gratuita</li>
+          </ul>
+        </div>
+        <div class="form-fields">
+          <form id="leadForm">
+            <div class="input-group"><input type="text" id="nombre" placeholder="Nombre completo" required></div>
+            <div class="input-group"><input type="email" id="email" placeholder="Correo electrónico" required></div>
+            <div class="input-group"><input type="tel" id="telefono" placeholder="WhatsApp / Teléfono" required></div>
+            <div class="input-group">
+              <select id="bonoSeleccionado">
+                <option value="Bono Academic Plus (Seminario Dolor Crónico)">🎓 Bono Academic Plus - Seminario Dolor Crónico</option>
+                <option value="Promo Colega Saludable (15% descuento adicional)">👥 Promo Colega Saludable (descuento en pareja)</option>
+                <option value="Bono Terapeuta Listo (Kit Insumos)">💉 Bono Terapeuta Listo (Kit de insumos)</option>
+              </select>
+            </div>
+            <input type="hidden" id="precioFinalHidden" value="2240000">
+            <button type="submit" class="btn btn-wa btn-block" style="width:100%; justify-content:center;"><i class="fab fa-whatsapp"></i> Solicitar información y asegurar mi bono</button>
+          </form>
+          <p style="font-size:0.8rem; margin-top: 16px; text-align:center;">*Al enviar recibirás un mensaje directo por WhatsApp con los pasos de pago y la confirmación de tu bono.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><i class="fas fa-certificate"></i> Dra. Verónica Ramírez – Médica Naturista · 16 años formando terapeutas en medicinas alternativas</p>
+    <p>Modalidad: Presencial / Online en vivo · Acceso vitalicio a grabaciones · Diplomado con enfoque práctico y humano</p>
+    <p style="margin-top: 12px;">© 2025 – Todos los derechos reservados | Oferta válida hasta agotar 10 cupos promocionales</p>
+  </div>
+</footer>
+
+<script>
+  // Video interactivo: reemplazar placeholder por iframe de YouTube (demo simbólico)
+  const videoTrigger = document.getElementById('videoTrigger');
+  const videoCard = document.getElementById('videoCard');
+  if(videoTrigger) {
+    videoTrigger.addEventListener('click', () => {
+      // Se crea iframe con video institucional (simulado con un video de fondo sobre medicina alternativa - para demo se usa video neutral pero puedes cambiarlo por el tuyo)
+      // Para mantener coherencia, mostramos un video incrustado de "presentación" con una imagen de fondo explicativa (usaremos un vídeo de youtube sobre salud integrativa, pero sin perder profesionalismo)
+      // En un caso real, pondrías tu video de presentación. Aquí se coloca un video inspiracional de ejemplo que el usuario puede reemplazar por su enlace.
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('src', 'https://www.youtube.com/embed/2k0SmqbBYpA?autoplay=1&rel=0'); // Ejemplo: puedes cambiarlo por el enlace real de la Dra. Verónica
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.position = 'absolute';
+      iframe.style.top = '0';
+      iframe.style.left = '0';
+      const containerDiv = videoTrigger.parentElement;
+      containerDiv.style.position = 'relative';
+      containerDiv.style.paddingBottom = '56.25%';
+      containerDiv.style.height = '0';
+      videoTrigger.style.display = 'none';
+      const newWrapper = document.createElement('div');
+      newWrapper.style.position = 'absolute';
+      newWrapper.style.top = '0';
+      newWrapper.style.left = '0';
+      newWrapper.style.width = '100%';
+      newWrapper.style.height = '100%';
+      newWrapper.appendChild(iframe);
+      containerDiv.appendChild(newWrapper);
+    });
+  }
+
+  // Lógica para seleccionar bono destacado en las tarjetas
+  const bonusCards = document.querySelectorAll('.bonus-card');
+  const bonoSelect = document.getElementById('bonoSeleccionado');
+  
+  function updateSelectedBonus(valueText) {
+    bonusCards.forEach(card => {
+      card.classList.remove('selected');
+      const bonoType = card.getAttribute('data-bono');
+      if((bonoType === 'academic' && valueText.includes('Academic')) ||
+         (bonoType === 'colegas' && valueText.includes('Colega')) ||
+         (bonoType === 'kit' && valueText.includes('Terapeuta'))) {
+        card.classList.add('selected');
+      }
+    });
+  }
+
+  bonusCards.forEach(card => {
+    card.addEventListener('click', () => {
+      let bonoVal = '';
+      const type = card.getAttribute('data-bono');
+      if(type === 'academic') {
+        bonoVal = 'Bono Academic Plus (Seminario Dolor Crónico)';
+      } else if(type === 'colegas') {
+        bonoVal = 'Promo Colega Saludable (15% descuento adicional)';
+      } else {
+        bonoVal = 'Bono Terapeuta Listo (Kit Insumos)';
+      }
+      if(bonoSelect) bonoSelect.value = bonoVal;
+      updateSelectedBonus(bonoVal);
+    });
+  });
+
+  if(bonoSelect) {
+    bonoSelect.addEventListener('change', (e) => {
+      updateSelectedBonus(e.target.value);
+    });
+    updateSelectedBonus(bonoSelect.value);
+  }
+
+  // Formulario: enviar por WhatsApp con datos personalizados y bono elegido
+  const leadForm = document.getElementById('leadForm');
+  if(leadForm) {
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre')?.value.trim() || '';
+      const email = document.getElementById('email')?.value.trim() || '';
+      const telefono = document.getElementById('telefono')?.value.trim() || '';
+      const bonoTexto = document.getElementById('bonoSeleccionado')?.value || 'Bono no especificado';
+      if(!nombre || !email || !telefono) {
+        alert('Por favor completa todos los campos para recibir la información.');
+        return;
+      }
+      // Número de WhatsApp de la Dra. Verónica (ejemplo, se debe reemplazar por el real)
+      const phoneNumber = '573001234567'; // <-- REEMPLAZAR CON NÚMERO REAL DE WHATSAPP (ej: 57 + código)
+      const mensaje = `Hola Dra. Verónica, me interesa el DIPLOMADO COMPLETO con la oferta de lanzamiento. %0A%0A*Mis datos:*%0A👤 Nombre: ${nombre}%0A📧 Email: ${email}%0A📞 Teléfono: ${telefono}%0A🎁 *Bono seleccionado:* ${bonoTexto}%0A%0A✅ Precio promoción: $2.240.000 COP (30% OFF) + Kit imanes + mentoría cuántica. Espero instrucciones de pago y separación de cupo. ¡Gracias!`;
+      const url = `https://wa.me/${phoneNumber}?text=${mensaje}`;
+      window.open(url, '_blank');
+    });
+  }
+
+  // smooth scroll para los enlaces internos
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId === "#" || targetId === "") return;
+      const target = document.querySelector(targetId);
+      if(target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
